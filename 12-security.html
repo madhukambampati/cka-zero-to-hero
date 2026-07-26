@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security and RBAC | CKA Zero to Hero</title><link rel="stylesheet" href="../assets/styles.css"></head>
+<body><div class="layout"><aside class="sidebar"><div class="brand">CKA Zero to Hero</div><div class="tag">Beginner-friendly, exam-focused</div>
+<input id="search" class="search" placeholder="Search navigation..."><nav class="nav"><div class="nav-section">Start Here</div>
+<a href="../index.html">Home</a>
+<a href="../study-plan.html">Study Plan</a>
+<a href="../cheatsheet.html">Cheat Sheet</a>
+<div class="nav-section">Core Chapters</div>
+<a href="../chapters/01-linux.html">1. Linux Fundamentals</a>
+<a href="../chapters/02-networking.html">2. Networking</a>
+<a href="../chapters/03-containers.html">3. Containers</a>
+<a href="../chapters/04-architecture.html">4. Kubernetes Architecture</a>
+<a href="../chapters/05-pods.html">5. Pods</a>
+<a href="../chapters/06-deployments.html">6. Deployments & ReplicaSets</a>
+<a href="../chapters/07-services.html">7. Services & DNS</a>
+<a href="../chapters/08-ingress.html">8. Ingress</a>
+<a href="../chapters/09-config.html">9. ConfigMaps & Secrets</a>
+<a href="../chapters/10-storage.html">10. Storage</a>
+<a href="../chapters/11-scheduling.html">11. Scheduling</a>
+<a href="../chapters/12-security.html">12. Security & RBAC</a>
+<a href="../chapters/13-admin.html">13. Cluster Administration</a>
+<a href="../chapters/14-troubleshooting.html">14. Troubleshooting</a>
+<div class="nav-section">Practice</div>
+<a href="../labs/index.html">Hands-on Labs</a>
+<a href="../mock-exams/exam-1.html">Mock Exam 1</a>
+<a href="../mock-exams/exam-2.html">Mock Exam 2</a></nav></aside>
+<main class="content"><section class="hero"><h1>Security and RBAC</h1><p>Core CKA learning chapter.</p></section>
+<p>RBAC controls who can perform which actions on which resources.</p>
+<div class="diagram"><div class="box">User / ServiceAccount</div><div class="arrow">→</div><div class="box">RoleBinding</div><div class="arrow">→</div><div class="box">Role</div></div>
+<h2>Create a Role</h2><pre><code>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n dev
+kubectl create rolebinding read-pods --role=pod-reader --serviceaccount=dev:app-sa -n dev</code></pre>
+<h2>Verify access</h2><pre><code>kubectl auth can-i list pods --as=system:serviceaccount:dev:app-sa -n dev
+kubectl auth can-i create deployments --as=jane -n dev</code></pre>
+<h2>ServiceAccount</h2><pre><code>kubectl create serviceaccount app-sa -n dev</code></pre>
+<div class="tip">Use the least privilege required. Namespace Roles do not grant cluster-wide permissions.</div>
+<div class="footer">CKA Zero to Hero • Built for hands-on learning</div></main></div>
+<button class="mobile-toggle">Menu</button><script src="../assets/app.js"></script></body></html>

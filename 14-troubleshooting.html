@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting | CKA Zero to Hero</title><link rel="stylesheet" href="../assets/styles.css"></head>
+<body><div class="layout"><aside class="sidebar"><div class="brand">CKA Zero to Hero</div><div class="tag">Beginner-friendly, exam-focused</div>
+<input id="search" class="search" placeholder="Search navigation..."><nav class="nav"><div class="nav-section">Start Here</div>
+<a href="../index.html">Home</a>
+<a href="../study-plan.html">Study Plan</a>
+<a href="../cheatsheet.html">Cheat Sheet</a>
+<div class="nav-section">Core Chapters</div>
+<a href="../chapters/01-linux.html">1. Linux Fundamentals</a>
+<a href="../chapters/02-networking.html">2. Networking</a>
+<a href="../chapters/03-containers.html">3. Containers</a>
+<a href="../chapters/04-architecture.html">4. Kubernetes Architecture</a>
+<a href="../chapters/05-pods.html">5. Pods</a>
+<a href="../chapters/06-deployments.html">6. Deployments & ReplicaSets</a>
+<a href="../chapters/07-services.html">7. Services & DNS</a>
+<a href="../chapters/08-ingress.html">8. Ingress</a>
+<a href="../chapters/09-config.html">9. ConfigMaps & Secrets</a>
+<a href="../chapters/10-storage.html">10. Storage</a>
+<a href="../chapters/11-scheduling.html">11. Scheduling</a>
+<a href="../chapters/12-security.html">12. Security & RBAC</a>
+<a href="../chapters/13-admin.html">13. Cluster Administration</a>
+<a href="../chapters/14-troubleshooting.html">14. Troubleshooting</a>
+<div class="nav-section">Practice</div>
+<a href="../labs/index.html">Hands-on Labs</a>
+<a href="../mock-exams/exam-1.html">Mock Exam 1</a>
+<a href="../mock-exams/exam-2.html">Mock Exam 2</a></nav></aside>
+<main class="content"><section class="hero"><h1>Troubleshooting</h1><p>Core CKA learning chapter.</p></section>
+<p>Troubleshooting is a major part of the CKA exam. Use a consistent method instead of random commands.</p>
+<h2>Universal workflow</h2><div class="diagram"><div class="box">Observe</div><div class="arrow">→</div><div class="box">Narrow scope</div><div class="arrow">→</div><div class="box">Inspect logs/events</div><div class="arrow">→</div><div class="box">Fix</div><div class="arrow">→</div><div class="box">Verify</div></div>
+<h2>Pod issues</h2><pre><code>kubectl get pod POD -o wide
+kubectl describe pod POD
+kubectl logs POD --previous
+kubectl get events --sort-by=.lastTimestamp</code></pre>
+<h2>Node issues</h2><pre><code>kubectl describe node NODE
+systemctl status kubelet
+journalctl -u kubelet -n 200
+crictl ps -a</code></pre>
+<h2>Service issues</h2><pre><code>kubectl get svc
+kubectl get endpoints
+kubectl get pods --show-labels
+kubectl exec -it TESTPOD -- nslookup SERVICE</code></pre>
+<div class="warning"><strong>Do not stop after the fix.</strong> Always verify the expected state and traffic path.</div>
+<div class="footer">CKA Zero to Hero • Built for hands-on learning</div></main></div>
+<button class="mobile-toggle">Menu</button><script src="../assets/app.js"></script></body></html>
